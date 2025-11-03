@@ -8,6 +8,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/new-public-page', [MainController::class, 'new_public_page'])->name('new_public_page');
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -21,6 +23,7 @@ Route::middleware('auth')->group(function () {
 // our routes
 Route::middleware(['auth'])->group(function () {
     Route::get('/new_page', [MainController::class, 'new_page'])->name('new_page');
+    Route::get('/tests', [MainController::class, 'tests'])->name('tests');
 });
 
 require __DIR__.'/auth.php';
